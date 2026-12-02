@@ -1,0 +1,373 @@
+<section class="p-5">
+
+  <div class="flex items-stretch gap-2 mb-6">
+
+  <!-- Back Button -->
+  <button
+    type="button"
+    (click)="goBack()"
+    [disabled]="!exam()"
+  class="w-12 border border-blue-300
+         bg-white text-blue-600
+         hover:bg-blue-50
+         disabled:opacity-50
+         cursor-pointer">
+
+  &#8249;
+
+  </button>
+
+  <!-- Exam Header -->
+  <div class="flex-1 bg-[#155DFC] text-white
+              flex items-center gap-3 px-4 py-4">
+
+    <span class="w-8 h-8 rounded-full
+                 border-2 border-white
+                 flex items-center justify-center">
+      ?
+    </span>
+
+    <h1 class="text-xl font-semibold">
+        {{ examTitle() }} Exam Questions
+    </h1>
+
+  </div>
+
+</div>
+
+ 
+<div class="w-full">
+
+
+   <!-- Progress Bar & Timer -->
+<div class="flex items-center gap-6 mb-8">
+
+  <!-- Progress Section -->
+  <div class="flex-1 min-w-0">
+
+    <!-- Exam Title & Question Number -->
+    <div class="flex items-center justify-between
+                text-xs mb-2 gap-2">
+
+      <span class="text-gray-700">
+         {{ diplomaTitle() }} - {{ examTitle() }} Quiz
+      </span>
+
+      <span class="text-gray-500">
+        Question
+
+        <span class="text-blue-600">
+          {{ totalQuestions() ? currentQuestionIndex() + 1 : 0 }}
+        </span>
+
+        of {{ totalQuestions() }}
+      </span>
+
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-2.5 bg-blue-50">
+
+      <div
+        class="h-full bg-blue-600
+               transition-all duration-300"
+        [style.width.%]="progress()">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Circular Timer -->
+   @if (!examResult()) {
+  <div class="relative w-16 h-16 shrink-0">
+
+    <svg
+      viewBox="0 0 80 80"
+      class="w-full h-full -rotate-90">
+
+      <!-- Background Circle -->
+      <circle
+        cx="40"
+        cy="40"
+        r="32"
+        fill="none"
+        stroke-width="7"
+        class="stroke-blue-100">
+      </circle>
+
+      <!-- Progress Circle -->
+      <circle
+        cx="40"
+        cy="40"
+        r="32"
+        fill="none"
+        stroke-width="7"
+        stroke-linecap="round"
+        [attr.stroke-dasharray]="circumference"
+        [attr.stroke-dashoffset]="timerOffset()"
+        [class.stroke-blue-600]="remainingTime() > 60"
+        [class.stroke-red-500]="remainingTime() <= 60"
+        class="transition-all duration-1000 ease-linear">
+      </circle>
+
+    </svg>
+
+    <!-- Timer Text -->
+    <div class="absolute inset-0 flex
+                items-center justify-center">
+
+      <span
+        class="text-xs font-semibold"
+        [class.text-gray-800]="remainingTime() > 60"
+        [class.text-red-500]="remainingTime() <= 60">
+
+        {{ formattedTime() }}
+
+      </span>
+
+    </div>
+
+  </div>
+  } <!-- End Timer Condition -->
+
+
+</div>
+
+</div>
+  
+@if (!examResult()) {
+
+ @if (isLoading()) {
+
+  <div class="p-6 text-center text-gray-500">
+    Loading questions...
+  </div>
+
+} @else if (errorMessage()) {
+
+  <div class="p-4 bg-red-50 text-red-600">
+    {{ errorMessage() }}
+  </div>
+
+} @else if (currentQuestion(); as question) {
+
+  <h2 class="text-blue-600 text-xl font-semibold mb-6">
+    {{ question.text }}
+  </h2>
+
+  <div class="space-y-3">
+
+    @for (answer of question.answers; track answer.id) {
+
+      <label
+        class="flex items-center gap-3 p-4
+               bg-gray-50 hover:bg-gray-100
+               cursor-pointer transition-colors">
+
+        <input
+          type="radio"
+          [name]="question.id"
+          [value]="answer.id"
+          [checked]="isSelected(question.id, answer.id)"
+          (change)="selectAnswer(question.id, answer.id)"
+          class="w-4 h-4 accent-blue-600"
+        />
+
+        <span class="text-sm text-gray-700">
+          {{ answer.text }}
+        </span>
+
+      </label>
+
+    }
+
+  </div>
+
+} @else {
+
+  <div class="p-6 text-center text-gray-500">
+    No questions available.
+  </div>
+
+}
+
+
+
+ 
+
+ <div class="grid grid-cols-2 gap-4 mt-8">
+
+  <!-- Previous Button -->
+  <button
+    type="button"
+    (click)="previousQuestion()"
+    [disabled]="currentQuestionIndex() === 0 || isSubmitting()"
+    class="bg-gray-200 text-gray-700 py-3
+           cursor-pointer hover:bg-gray-300
+           disabled:text-gray-400
+           disabled:cursor-not-allowed">
+
+    ‹ Previous
+
+  </button>
+
+  <!-- Next / Finish Button -->
+  <button
+    type="button"
+    (click)="handleNext()"
+    [disabled]="questions().length === 0 || isSubmitting()"
+    class="bg-blue-600 text-white py-3
+           cursor-pointer hover:bg-blue-700
+           disabled:bg-gray-200
+           disabled:text-gray-400
+           disabled:cursor-not-allowed">
+
+    @if (isSubmitting()) {
+      Submitting...
+    } @else if (isLastQuestion()) {
+      Finish Exam
+    } @else {
+      Next ›
+    }
+
+  </button>
+
+</div>
+} @else if (examResult(); as result) {
+
+  <h2 class="text-blue-600 text-xl font-semibold mb-6">
+    Results:
+  </h2>
+<div class="grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] items-start gap-6 w-full">
+  <div class="flex flex-col items-center gap-5">
+
+    <!-- Donut Chart -->
+    <div
+      class="w-48 h-48 rounded-full
+             flex items-center justify-center"
+      [style.background]="chartBackground()">
+
+      <div class="w-36 h-36 rounded-full bg-white">
+      </div>
+
+    </div>
+
+    <!-- Correct Answers -->
+    <div class="flex items-center gap-3">
+
+      <span class="w-4 h-4 bg-[#00BC7D]"></span>
+
+      <span class="text-gray-700">
+        Correct:
+      </span>
+
+      <span class="text-[#00BC7D] font-semibold">
+        {{ result.submission.correctAnswers }}
+      </span>
+
+    </div>
+
+    <!-- Incorrect Answers -->
+    <div class="flex items-center gap-3">
+
+      <span class="w-4 h-4 bg-red-500"></span>
+
+      <span class="text-gray-700">
+        Incorrect:
+      </span>
+
+      <span class="text-red-500 font-semibold">
+        {{ result.submission.wrongAnswers }}
+      </span>
+
+    </div>
+    </div> <!-- End Donut Chart Container -->
+<!-- Questions Analytics -->
+<div class="max-h-[400px] overflow-y-auto space-y-5 pr-2">
+
+  @for (item of result.analytics; track item.questionId) {
+
+    <div class="bg-gray-50 p-4">
+
+      <!-- Question Text -->
+      <h3 class="text-blue-600 font-semibold mb-4">
+        {{ item.questionText }}
+      </h3>
+
+      <!-- Selected Answer -->
+      @if (item.selectedAnswer; as selected) {
+
+        <div
+          class="p-3 mb-2 flex items-center gap-3"
+          [class.bg-green-100]="item.isCorrect"
+          [class.text-green-700]="item.isCorrect"
+          [class.bg-red-100]="!item.isCorrect"
+          [class.text-red-700]="!item.isCorrect">
+
+          <span>
+            {{ item.isCorrect ? '✓' : '✕' }}
+          </span>
+
+          {{ selected.text }}
+
+        </div>
+
+      } @else {
+
+        <div class="p-3 mb-2 text-gray-500">
+          Not Answered
+        </div>
+
+      }
+
+      <!-- Correct Answer -->
+      @if (!item.isCorrect) {
+
+        <div class="p-3 bg-green-100 text-green-700
+                    flex items-center gap-3">
+
+          <span>✓</span>
+
+          {{ item.correctAnswer.text }}
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>
+
+</div>
+
+
+<!-- Restart Button -->
+<div class="flex w-full gap-4 mt-6">
+
+  <!-- Restart Button -->
+  <button
+    type="button"
+    (click)="restartExam()"
+    class="flex-1 bg-gray-200 text-gray-700 py-3
+           hover:bg-gray-300 cursor-pointer">
+    Restart
+  </button>
+
+  <!-- Explore Button -->
+  <button
+    type="button"
+    (click)="exploreExams()"
+    class="flex-1 bg-[#155DFC] text-white py-3
+           hover:bg-blue-700 cursor-pointer">
+    Explore
+  </button>
+
+</div>
+}
+
+</section>
+
+
