@@ -1,0 +1,88 @@
+<article
+  class="group relative flex flex-col sm:flex-row
+         gap-3 bg-[#edf5fc] p-3
+         border border-transparent
+         hover:border-blue-200
+         transition-colors">
+
+  <!-- Exam Image -->
+  <div
+    class="flex size-24 shrink-0 items-center
+           justify-center border border-blue-200
+           bg-blue-100 p-2">
+
+    <img
+      [src]="exam().image"
+      [alt]="exam().title"
+      class="size-full object-contain"
+      loading="lazy"
+    />
+
+  </div>
+
+  <!-- Exam Details -->
+  <div class="min-w-0 flex-1">
+
+    <div class="flex flex-wrap items-center
+                justify-between gap-2">
+
+      <!-- Exam Title -->
+      <h2 class="font-mono text-base
+                 font-semibold text-blue-600">
+
+        {{ exam().title }}
+
+      </h2>
+
+      <!-- Exam Information -->
+      <div class="flex items-center gap-3
+                  font-mono text-xs text-gray-700">
+
+        <span>
+          ⓘ {{ exam().questionsCount }} Questions
+        </span>
+
+        <span>
+          ◷ {{ exam().duration }} minutes
+        </span>
+
+      </div>
+
+    </div>
+
+    <!-- Full Description -->
+    <p class="mt-2 font-mono text-xs
+              leading-relaxed text-gray-600">
+
+      {{ exam().description }}
+
+    </p>
+
+    <!-- Start Exam -->
+    <div class="mt-2 flex justify-end">
+
+      <button
+        type="button"
+        (click)="startExam()"
+        [disabled]="exam().questionsCount === 0"
+        class="bg-blue-600 px-5 py-1.5
+               font-mono text-xs text-white
+               cursor-pointer
+               opacity-100
+               lg:opacity-0
+               lg:group-hover:opacity-100
+               focus-visible:opacity-100
+               transition-opacity duration-200
+               hover:bg-blue-700
+               disabled:cursor-not-allowed
+               disabled:opacity-40">
+
+        START →
+
+      </button>
+
+    </div>
+
+  </div>
+
+</article>

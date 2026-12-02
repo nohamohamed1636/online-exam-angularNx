@@ -1,0 +1,34 @@
+<button
+  type="button"
+  (click)="selectDiploma()"
+  class="group relative block w-full
+         h-full overflow-hidden
+         cursor-pointer text-left bg-gray-200">
+
+  <img
+    [src]="diploma().image"
+    [alt]="diploma().title"
+    loading="lazy"
+    class="absolute inset-0 size-full
+           object-cover transition-transform
+           duration-300 group-hover:scale-105"
+  />
+
+  <div
+    class="absolute bottom-2 left-2 right-2
+           bg-blue-600/85 p-3 text-white
+           backdrop-blur-sm">
+
+    <h2 class="font-mono text-base font-semibold mb-1">
+      {{ diploma().title }}
+    </h2>
+
+    <p class="font-mono text-xs leading-relaxed
+              line-clamp-2 group-hover:line-clamp-none">
+      {{ diploma().description }}
+    </p>
+
+  </div>
+
+</button>
+

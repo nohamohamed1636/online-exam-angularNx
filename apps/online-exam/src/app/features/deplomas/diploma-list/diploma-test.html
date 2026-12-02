@@ -1,0 +1,100 @@
+<section class="p-4">
+
+  <p class="mb-5 font-mono text-xs text-gray-400">
+    Diplomas
+  </p>
+
+  <header class="flex items-center gap-3
+                 bg-blue-600 px-5 py-4 text-white">
+
+    <h1 class="text-2xl font-semibold">
+      Diplomas
+    </h1>
+
+  </header>
+
+ <div class="mt-4 grid grid-cols-1
+            sm:grid-cols-2 lg:grid-cols-3
+            gap-2 auto-rows-[280px]
+            lg:auto-rows-[calc((100dvh-180px)/2)]">
+
+  @for (diploma of diplomas(); track diploma.id) {
+
+    <app-deploma-card
+      class="block h-full min-h-0"
+      [diploma]="diploma"
+      (selected)="openDiploma($event)"
+    />
+
+  }
+
+  @if (isLoading()) {
+
+    @for (item of [1, 2, 3, 4, 5, 6]; track item) {
+
+      <div class="h-full animate-pulse bg-gray-200">
+      </div>
+
+    }
+
+  }
+
+</div>
+
+  @if (errorMessage()) {
+
+    <div role="alert"
+         class="mt-5 border border-red-200
+                bg-red-50 p-4 text-red-600">
+
+      <p>{{ errorMessage() }}</p>
+
+      <button
+        type="button"
+        (click)="loadDiplomas()"
+        class="mt-2 cursor-pointer underline">
+        Try again
+      </button>
+
+    </div>
+
+  }
+
+  @if (
+    !isLoading() &&
+    !errorMessage() &&
+    diplomas().length === 0
+  ) {
+
+    <p class="py-12 text-center text-gray-500">
+      No diplomas found.
+    </p>
+
+  }
+
+  @if (
+    currentPage() < totalPages() &&
+    !isLoading() &&
+    !errorMessage()
+  ) {
+
+    <div class="py-6 text-center">
+
+      <button
+        type="button"
+        (click)="loadDiplomas()"
+        class="font-mono text-xs text-gray-500
+               hover:text-blue-600 cursor-pointer">
+
+        Scroll to view more
+
+        <span class="block text-lg">⌄</span>
+
+      </button>
+
+    </div>
+
+  }
+
+</section>
+
