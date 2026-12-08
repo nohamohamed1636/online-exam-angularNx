@@ -4,19 +4,12 @@
     Diplomas
   </p>
 
-  <header class="flex items-center gap-3
-                 bg-blue-600 px-5 py-4 text-white">
-
-    <h1 class="text-2xl font-semibold">
-      Diplomas
-    </h1>
-
-  </header>
+  <app-page-header title="Diplomas" />
 
  <div class="mt-4 grid grid-cols-1
             sm:grid-cols-2 lg:grid-cols-3
-            gap-2 auto-rows-[280px]
-            lg:auto-rows-[calc((100dvh-180px)/2)]">
+            gap-2 auto-rows-[17.5rem]
+            lg:auto-rows-[calc((100dvh-11.25rem)/2)]">
 
   @for (diploma of diplomas(); track diploma.id) {
 

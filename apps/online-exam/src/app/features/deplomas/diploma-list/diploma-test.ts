@@ -6,10 +6,11 @@ import { DiplomaService } from '../../../core/services/diploma';
 import { Diploma } from '../../../core/models/diploma.model';
 import { DeplomaCard } from '../components/deploma-card';
 import { Router } from '@angular/router';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
 
 @Component({
   selector: 'app-diploma-test',
-  imports: [DeplomaCard],
+  imports: [DeplomaCard,PageHeader],
   templateUrl: './diploma-test.html',
   styleUrl: './diploma-test.css',
 })

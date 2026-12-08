@@ -5,10 +5,11 @@ import { finalize } from 'rxjs';
 import { DiplomaService } from '../../../core/services/diploma';
 import {DiplomaDetails} from '../../../core/models/diploma.model';
 import {ExamCard} from '../../exams/components/exam-card';
+import { PageHeader } from '../../../shared/components/page-header/page-header';
 
 @Component({
   selector: 'app-exam-list',
-  imports: [RouterLink, ExamCard],
+  imports: [RouterLink, ExamCard, PageHeader],
   templateUrl: './exam-list.html',
   styleUrl: './exam-list.css',
 })
