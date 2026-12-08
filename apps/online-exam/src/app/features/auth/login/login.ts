@@ -5,6 +5,8 @@ import {FormBuilder,ReactiveFormsModule,Validators,AbstractControl } from '@angu
 import { noWhitespaceValidator }from '../../../shared/validations/no-whitespace.validator.validator';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
+import { Router } from '@angular/router';
+import { TokenService } from '../../../core/services/token';
 
 import { AuthService } from '../../../core/services/auth.service';
 import { AuthStateService } from '../../../core/services/auth-state';
@@ -22,6 +24,8 @@ import { AuthStateService } from '../../../core/services/auth-state';
   templateUrl: './login.html',
 })
 export class Login {
+  private readonly tokenService = inject(TokenService);
+  private readonly router = inject(Router);
 readonly submitted = signal(false);
 readonly loginError = signal<string | null>(null);
   private readonly fb = inject(FormBuilder);
@@ -87,15 +91,41 @@ onSubmit(): void {
     )
     .subscribe({
       next: (response) => {
-        this.loginSuccess.set(true);
 
-        // TODO: Handle the actual success response
-        // after checking the Swagger response schema.
+  if (response.status && response.payload?.token) {
 
-         this.authState.loginFailed();
+    console.log(
+  'Token received:',
+  !!response.payload.token
+);
 
-        console.log('Login HTTP request completed.');
-      },
+console.log(
+  'Token saved:',
+  !!this.tokenService.getToken()
+);
+    this.tokenService.setToken(
+      response.payload.token
+    );
+
+    this.tokenService.setUser(
+      response.payload.user
+    );
+
+    this.authState.loginSucceeded();
+
+    this.loginSuccess.set(true);
+
+
+    this.router.navigate(['/diplomas']);
+
+  } else {
+
+    this.authState.loginFailed();
+
+    this.loginError.set('Login failed. Please try again.');
+
+  }
+},
 
       error: (error: HttpErrorResponse) => {
          this.authState.loginFailed();

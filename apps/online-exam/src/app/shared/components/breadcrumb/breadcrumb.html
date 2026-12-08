@@ -1,0 +1,27 @@
+<nav
+  aria-label="Breadcrumb"
+  class="flex items-center gap-3
+         font-mono text-sm font-normal">
+
+  @for (item of breadcrumbs(); track $index; let last = $last) {
+
+    @if (!last) {
+      <a
+        [routerLink]="item.url"
+        class="text-gray-400 hover:text-blue-600
+               transition-colors">
+        {{ item.label }}
+      </a>
+
+      <span class="text-gray-400">/</span>
+    } @else {
+      <span
+        aria-current="page"
+        class="text-blue-600">
+        {{ item.label }}
+      </span>
+    }
+
+  }
+
+</nav>

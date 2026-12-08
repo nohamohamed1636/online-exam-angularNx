@@ -1,0 +1,149 @@
+<aside class="flex h-full flex-col px-6 py-6">
+
+  <div>
+    <h1 class="text-3xl font-bold tracking-tight text-gray-700">
+      ELEVATE
+    </h1>
+
+    <p class="mt-1 text-sm font-semibold text-blue-600">
+      Exam App
+    </p>
+  </div>
+
+  <nav class="mt-10 flex flex-col gap-2">
+
+    <a
+      routerLink="/diplomas"
+      routerLinkActive="bg-blue-100 border-blue-300 text-blue-600"
+      class="flex items-center gap-3 border border-transparent
+             px-3 py-3 text-sm text-gray-600
+             hover:bg-blue-50">
+
+      <span>Diplomas</span>
+
+    </a>
+
+    <a
+      routerLink="/account-settings"
+      routerLinkActive="bg-blue-100 border-blue-300 text-blue-600"
+      class="flex items-center gap-3 border border-transparent
+             px-3 py-3 text-sm text-gray-600
+             hover:bg-blue-50">
+
+      <span>Account Settings</span>
+
+    </a>
+
+  </nav>
+
+  <div class="relative mt-auto">
+
+  @if (menuOpen()) {
+
+     <div
+    class="fixed inset-0 z-10"
+    role="button"
+    tabindex="0"
+    aria-label="Close menu"
+    (click)="closeMenu()"
+    (keydown.enter)="closeMenu()"
+    (keydown.space)="$event.preventDefault(); closeMenu()"
+    (keydown.escape)="closeMenu()">
+  </div>
+
+    <div class="absolute bottom-full left-0
+                z-20 mb-3 w-full bg-white
+                border border-gray-200 shadow-lg">
+
+      <!-- Account -->
+      <a
+        routerLink="/account-settings"
+        (click)="closeMenu()"
+        class="flex items-center gap-3
+               px-4 py-3 text-xs text-gray-700
+               hover:bg-gray-50 cursor-pointer">
+
+        <span class="icon-account"></span>
+
+        Account
+
+      </a>
+
+      <!-- Dashboard -->
+      <a
+        routerLink="/diplomas"
+        (click)="closeMenu()"
+        class="flex items-center gap-3
+               px-4 py-3 text-xs text-gray-700
+               hover:bg-gray-50 cursor-pointer">
+
+        <span class="icon-dashboard"></span>
+
+        Dashboard
+
+      </a>
+
+      <div class="border-t border-gray-200"></div>
+
+      <!-- Logout -->
+      <button
+        type="button"
+        (click)="logout()"
+        class="flex w-full items-center gap-3
+               px-4 py-3 text-xs text-red-500
+               hover:bg-red-50 cursor-pointer">
+
+        <span class="icon-logout"></span>
+
+        Logout
+
+      </button>
+
+    </div>
+  }
+
+  <!-- User Profile -->
+  <button
+    type="button"
+    (click)="toggleMenu()"
+    [attr.aria-expanded]="menuOpen()"
+    class="relative z-20 flex w-full
+           items-center gap-3 text-left
+           cursor-pointer">
+
+    <div class="flex size-10 shrink-0
+                items-center justify-center
+                bg-blue-100 text-blue-600">
+
+      {{ user?.firstName?.charAt(0) || 'U' }}
+
+    </div>
+
+    <div class="min-w-0 flex-1">
+
+      <p class="font-mono text-xs
+                font-medium text-blue-600">
+
+        {{ user?.firstName || 'User' }}
+
+      </p>
+
+      <p class="truncate font-mono
+                text-xs text-gray-500">
+
+        {{ user?.email }}
+
+      </p>
+
+    </div>
+
+    <span class="text-xl text-gray-500">
+      ⋮
+    </span>
+
+  </button>
+
+</div>
+
+</aside>
+
