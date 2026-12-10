@@ -1,0 +1,51 @@
+<aside class="flex flex-col bg-white p-4 h-full">
+
+  <nav class="flex flex-col gap-3">
+
+    <!-- Profile -->
+    <a
+  routerLink="/account-settings/profile"
+  routerLinkActive="bg-blue-50 text-primary border-primary"
+  [routerLinkActiveOptions]="{ exact: true }"
+  ariaCurrentWhenActive="page"
+  class="flex items-center gap-3 p-3
+         border border-transparent
+         hover:bg-blue-50 cursor-pointer">
+
+  <svg lucideUserRound class="w-5 h-5"></svg>
+
+  <span>Profile</span>
+
+</a>
+    <!-- Change Password -->
+   
+    <a
+  routerLink="/account-settings/change-password"
+  routerLinkActive="bg-blue-50 text-primary border-primary"
+  [routerLinkActiveOptions]="{ exact: true }"
+  ariaCurrentWhenActive="page"
+  class="flex items-center gap-3 p-3
+         border border-transparent
+         hover:bg-blue-50 cursor-pointer">
+
+  <svg lucideLock class="w-5 h-5"></svg>
+
+  <span>Change Password</span>
+
+</a>
+
+  </nav>
+
+  <!-- Logout -->
+  <button
+    type="button"
+    class="mt-auto flex items-center gap-3 p-3
+           bg-red-50 text-red-600 cursor-pointer">
+
+    <svg lucideLogOut class="w-5 h-5"></svg>
+
+    <span>Logout</span>
+
+  </button>
+
+</aside>

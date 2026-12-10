@@ -73,7 +73,33 @@ export const appRoutes: Route[] = [
       loadComponent: () =>
       import('./features/exams/exam-questions/exam-questions')
       .then(m => m.ExamQuestions)
+    },
+     {
+  path: 'account-settings',
+  loadComponent: () =>
+    import('./features/account-settings/account-settings-home/account-settings-home')
+      .then(m => m.AccountSettingsHome),
+
+  children: [
+    {
+      path: '',
+      redirectTo: 'profile',
+      pathMatch: 'full'
+    },
+    {
+      path: 'profile',
+      loadComponent: () =>
+        import('./features/account-settings/profile/profile')
+          .then(m => m.Profile)
+    },
+    {
+      path: 'change-password',
+      loadComponent: () =>
+        import('./features/account-settings/change-password/change-password')
+          .then(m => m.ChangePassword)
     }
+  ]
+},
     ]
   },
   {
