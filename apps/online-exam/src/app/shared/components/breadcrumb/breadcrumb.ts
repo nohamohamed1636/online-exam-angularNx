@@ -123,6 +123,23 @@ readonly breadcrumbs = computed<BreadcrumbItem[]>(() => {
       { label: 'Exam Questions' }
     ];
   }
+  if (url.startsWith('/account-settings/change-password')) {
+  return [
+    {
+      label: 'Account',
+      url: '/account-settings/profile'
+    },
+    {
+      label: 'Change Password'
+    }
+  ];
+}
+
+if (url.startsWith('/account-settings')) {
+  return [
+    { label: 'Account' }
+  ];
+}
 
   return [];
 });

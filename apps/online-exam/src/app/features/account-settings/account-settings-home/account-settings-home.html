@@ -1,0 +1,41 @@
+<div class="flex items-stretch gap-2 w-full mb-6">
+
+  <!-- Back Button -->
+  <button
+    type="button"
+    (click)="goBack()"
+    aria-label="Back to diplomas"
+    class="w-12 shrink-0 border border-primary
+           text-primary flex items-center justify-center
+           hover:bg-blue-50 cursor-pointer">
+
+    <svg lucideChevronLeft class="w-5 h-5"></svg>
+
+  </button>
+
+  <!-- Account Header -->
+ 
+  <app-page-header class="flex-1" [title]="'Account Settings'">
+
+  <svg lucideUserRound class="w-8 h-8"></svg>
+
+</app-page-header>
+
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4
+            gap-6 mt-6">
+
+  <!-- Account Sidebar -->
+  <div class="lg:col-span-1">
+    <app-account-sidebar></app-account-sidebar>
+  </div>
+
+  <!-- Account Content -->
+  <div class="lg:col-span-3 bg-white p-6
+              min-h-[30rem]">
+
+    <router-outlet></router-outlet>
+
+  </div>
+
+</div>
