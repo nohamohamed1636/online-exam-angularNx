@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable ,signal} from '@angular/core';
 import { User } from '../models/login-request.model';
 
 @Injectable({
@@ -8,6 +8,10 @@ export class TokenService {
 
   private readonly tokenKey = 'access_token';
   private readonly userKey = 'current_user';
+   private readonly userSignal = signal<User | null>(
+  this.getUser()
+);
+readonly currentUser = this.userSignal.asReadonly();
 
   setToken(token: string): void {
 
@@ -36,6 +40,7 @@ getToken(): string | null {
       this.userKey,
       JSON.stringify(user)
     );
+    this.userSignal.set(user);
   }
 
   getUser(): User | null {
@@ -50,6 +55,7 @@ getToken(): string | null {
 
   sessionStorage.removeItem(this.tokenKey);
   sessionStorage.removeItem(this.userKey);
+  this.userSignal.set(null);
 
 }
 }

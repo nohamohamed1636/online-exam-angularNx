@@ -14,7 +14,8 @@ export class Sidebar {
   private readonly router = inject(Router);
   readonly menuOpen = signal(false);
 
-  readonly user = this.tokenService.getUser();
+  // readonly user = this.tokenService.getUser();
+  readonly user = this.tokenService.currentUser;
 
 
 
